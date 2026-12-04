@@ -31,5 +31,6 @@ type connectionCloseTransport struct {
 func (t *connectionCloseTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	req = req.Clone(req.Context())
 	req.Close = true
+
 	return t.RoundTripper.RoundTrip(req)
 }
