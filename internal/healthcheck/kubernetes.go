@@ -65,6 +65,7 @@ func verifyK8SResource(ctx context.Context, rc *config.Resource, disableKeepAliv
 			if prev != nil {
 				rt = prev(rt)
 			}
+
 			return &connectionCloseTransport{rt}
 		}
 	}

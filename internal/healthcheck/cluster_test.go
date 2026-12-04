@@ -86,6 +86,7 @@ func TestVerifyServiceResourceDoError(t *testing.T) {
 
 func TestVerifyServiceResourceDisableKeepAlives(t *testing.T) {
 	var gotClose bool
+
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotClose = r.Close
 		_, _ = w.Write([]byte("ok"))
@@ -95,6 +96,7 @@ func TestVerifyServiceResourceDisableKeepAlives(t *testing.T) {
 	rc := &config.Resource{Name: "svc", URL: srv.URL}
 
 	_, _ = verifyServiceResource(context.Background(), rc, true)
+
 	if !gotClose {
 		t.Error("expected req.Close=true when disableKeepAlives=true")
 	}
@@ -102,6 +104,7 @@ func TestVerifyServiceResourceDisableKeepAlives(t *testing.T) {
 
 func TestConnectionCloseTransport(t *testing.T) {
 	var gotClose bool
+
 	srv := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
 		gotClose = r.Close
 	}))
@@ -111,10 +114,12 @@ func TestConnectionCloseTransport(t *testing.T) {
 	client := &http.Client{Transport: wrapped}
 
 	req, _ := http.NewRequestWithContext(context.Background(), http.MethodGet, srv.URL, nil)
+
 	resp, err := client.Do(req)
 	if err != nil {
 		t.Fatalf("request failed: %v", err)
 	}
+
 	resp.Body.Close()
 
 	if !gotClose {
