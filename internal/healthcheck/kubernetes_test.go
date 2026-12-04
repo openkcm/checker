@@ -15,7 +15,7 @@ func TestVerifyK8SResourceBadKubeconfig(t *testing.T) {
 
 	rc := &config.Resource{Name: "k8s", URL: "/healthz"}
 
-	resp, status := verifyK8SResource(context.Background(), rc)
+	resp, status := verifyK8SResource(context.Background(), rc, false)
 	if status != http.StatusServiceUnavailable {
 		t.Errorf("status = %d, want 503", status)
 	}

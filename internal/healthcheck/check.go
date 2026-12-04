@@ -26,7 +26,7 @@ func (ch *CachedResponses) process(
 		}
 
 		wg.Go(func() {
-			ch.processResources(ctx, cluster, verifyServiceResource, resultCollector)
+			ch.processResources(ctx, cluster, cfg.DisableKeepAlives, verifyServiceResource, resultCollector)
 		})
 	}
 
@@ -37,7 +37,7 @@ func (ch *CachedResponses) process(
 		}
 
 		wg.Go(func() {
-			ch.processResources(ctx, k8s, verifyK8SResource, resultCollector)
+			ch.processResources(ctx, k8s, cfg.DisableKeepAlives, verifyK8SResource, resultCollector)
 		})
 	}
 
@@ -58,7 +58,8 @@ func (ch *CachedResponses) process(
 func (ch *CachedResponses) processResources(
 	ctx context.Context,
 	cfg *config.Domain,
-	verifyResource func(context.Context, *config.Resource) (*Response, int),
+	disableKeepAlives bool,
+	verifyResource func(context.Context, *config.Resource, bool) (*Response, int),
 	resultCollector *ResultCollector,
 ) {
 	if len(cfg.Resources) == 0 {
@@ -74,7 +75,7 @@ func (ch *CachedResponses) processResources(
 		go func(rc *config.Resource, resultCollector *ResultCollector) {
 			defer wg.Done()
 
-			resp, respStatus := verifyResource(ctx, rc)
+			resp, respStatus := verifyResource(ctx, rc, disableKeepAlives)
 
 			resultCollector.appendResponse(cfg.Tag, resp)
 

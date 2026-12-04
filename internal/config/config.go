@@ -53,14 +53,15 @@ type ServiceResource struct {
 }
 
 type Healthcheck struct {
-	Enabled         bool          `yaml:"enabled" default:"false"`
-	Name            string        `yaml:"name" default:"healthcheck"`
-	Endpoint        string        `yaml:"endpoint" default:"/healthz"`
-	RefreshDuration time.Duration `yaml:"refreshDuration" default:"5s"`
-	MaskURLs        bool          `yaml:"maskURLs" default:"false"`
-	Cluster         Domain        `yaml:"cluster"`
-	Kubernetes      Domain        `yaml:"kubernetes"`
-	Linkerd         Linkerd       `yaml:"linkerd"`
+	Enabled            bool          `yaml:"enabled" default:"false"`
+	Name               string        `yaml:"name" default:"healthcheck"`
+	Endpoint           string        `yaml:"endpoint" default:"/healthz"`
+	RefreshDuration    time.Duration `yaml:"refreshDuration" default:"5s"`
+	MaskURLs           bool          `yaml:"maskURLs" default:"false"`
+	DisableKeepAlives  bool          `yaml:"disableKeepAlives" default:"false"`
+	Cluster            Domain        `yaml:"cluster"`
+	Kubernetes         Domain        `yaml:"kubernetes"`
+	Linkerd            Linkerd       `yaml:"linkerd"`
 }
 
 type Domain struct {

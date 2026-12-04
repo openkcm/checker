@@ -77,7 +77,7 @@ func TestProcessResourcesEmpty(t *testing.T) {
 	rc := newResultCollector()
 
 	// No resources -> early return, nothing stored.
-	ch.processResources(context.Background(), &config.Domain{Tag: "cluster"}, verifyServiceResource, rc)
+	ch.processResources(context.Background(), &config.Domain{Tag: "cluster"}, false, verifyServiceResource, rc)
 
 	if _, ok := rc.Data.Load("cluster"); ok {
 		t.Error("expected no data stored for empty resources")
@@ -97,7 +97,7 @@ func TestProcessResourcesSuccessAndFailure(t *testing.T) {
 	}
 
 	// Stub verifier: "bad" resource fails.
-	verify := func(_ context.Context, rc *config.Resource) (*Response, int) {
+	verify := func(_ context.Context, rc *config.Resource, _ bool) (*Response, int) {
 		if rc.Name == "bad" {
 			return &Response{Name: rc.Name, Status: NOTOK}, http.StatusServiceUnavailable
 		}
@@ -105,7 +105,7 @@ func TestProcessResourcesSuccessAndFailure(t *testing.T) {
 		return &Response{Name: rc.Name, Status: OK}, http.StatusOK
 	}
 
-	ch.processResources(context.Background(), cfg, verify, rc)
+	ch.processResources(context.Background(), cfg, false, verify, rc)
 
 	value, ok := rc.Data.Load("cluster")
 	if !ok {
@@ -135,11 +135,11 @@ func TestProcessResourcesToleratedOnRetry(t *testing.T) {
 		Resources: []config.Resource{{Name: "flaky", URL: "http://flaky", Retry: config.Retry{MaxRetries: 3}}},
 	}
 
-	verify := func(context.Context, *config.Resource) (*Response, int) {
+	verify := func(context.Context, *config.Resource, bool) (*Response, int) {
 		return &Response{Name: "flaky", Status: NOTOK}, http.StatusServiceUnavailable
 	}
 
-	ch.processResources(context.Background(), cfg, verify, rc)
+	ch.processResources(context.Background(), cfg, false, verify, rc)
 
 	value, _ := rc.Data.Load("cluster")
 
