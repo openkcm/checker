@@ -24,4 +24,7 @@ spec:
   # node drains, even with a single replica.
   maxUnavailable: 1
   {{- end }}
+  {{- if $pdb.unhealthyPodEvictionPolicy }}
+  unhealthyPodEvictionPolicy: {{ $pdb.unhealthyPodEvictionPolicy }}
+  {{- end }}
 {{- end }}
