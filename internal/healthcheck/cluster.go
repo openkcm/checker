@@ -17,10 +17,12 @@ func verifyServiceResource(ctx context.Context, rc *config.Resource, disableKeep
 		Status: OK,
 	}
 
-	client := &http.Client{
-		Transport: &http.Transport{DisableKeepAlives: disableKeepAlives},
-		Timeout:   5 * time.Second,
+	var transport http.RoundTripper = http.DefaultTransport
+	if disableKeepAlives {
+		transport = &connectionCloseTransport{http.DefaultTransport}
 	}
+
+	client := &http.Client{Transport: transport, Timeout: 5 * time.Second}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rc.URL, nil)
 	if err != nil {
