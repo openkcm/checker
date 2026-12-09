@@ -9,7 +9,7 @@ import (
 	"github.com/openkcm/checker/internal/config"
 )
 
-func verifyServiceResource(ctx context.Context, rc *config.Resource) (*Response, int) {
+func verifyServiceResource(ctx context.Context, rc *config.Resource, disableKeepAlives bool) (*Response, int) {
 	errors := make([]ErrorResponse, 0)
 	response := &Response{
 		Name:   rc.Name,
@@ -17,7 +17,12 @@ func verifyServiceResource(ctx context.Context, rc *config.Resource) (*Response,
 		Status: OK,
 	}
 
-	client := &http.Client{Timeout: 5 * time.Second}
+	var transport http.RoundTripper = http.DefaultTransport
+	if disableKeepAlives {
+		transport = &connectionCloseTransport{http.DefaultTransport}
+	}
+
+	client := &http.Client{Transport: transport, Timeout: 5 * time.Second}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rc.URL, nil)
 	if err != nil {

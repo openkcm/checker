@@ -77,7 +77,9 @@ func TestProcessResourcesEmpty(t *testing.T) {
 	rc := newResultCollector()
 
 	// No resources -> early return, nothing stored.
-	ch.processResources(context.Background(), &config.Domain{Tag: "cluster"}, verifyServiceResource, rc)
+	ch.processResources(context.Background(), &config.Domain{Tag: "cluster"}, func(ctx context.Context, rc *config.Resource) (*Response, int) {
+		return verifyServiceResource(ctx, rc, false)
+	}, rc)
 
 	if _, ok := rc.Data.Load("cluster"); ok {
 		t.Error("expected no data stored for empty resources")

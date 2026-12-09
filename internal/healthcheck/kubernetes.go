@@ -14,7 +14,7 @@ import (
 	"github.com/openkcm/checker/internal/config"
 )
 
-func verifyK8SResource(ctx context.Context, rc *config.Resource) (*Response, int) {
+func verifyK8SResource(ctx context.Context, rc *config.Resource, disableKeepAlives bool) (*Response, int) {
 	errors := make([]ErrorResponse, 0)
 
 	response := &Response{
@@ -57,6 +57,17 @@ func verifyK8SResource(ctx context.Context, rc *config.Resource) (*Response, int
 		response.Status = NOTOK
 
 		return response, http.StatusServiceUnavailable
+	}
+
+	if disableKeepAlives {
+		prev := transportConfig.WrapTransport
+		transportConfig.WrapTransport = func(rt http.RoundTripper) http.RoundTripper {
+			if prev != nil {
+				rt = prev(rt)
+			}
+
+			return &connectionCloseTransport{rt}
+		}
 	}
 
 	rt, err := transport.New(transportConfig)

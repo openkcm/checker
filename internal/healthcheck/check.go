@@ -26,7 +26,9 @@ func (ch *CachedResponses) process(
 		}
 
 		wg.Go(func() {
-			ch.processResources(ctx, cluster, verifyServiceResource, resultCollector)
+			ch.processResources(ctx, cluster, func(ctx context.Context, rc *config.Resource) (*Response, int) {
+				return verifyServiceResource(ctx, rc, cfg.DisableKeepAlives)
+			}, resultCollector)
 		})
 	}
 
@@ -37,7 +39,9 @@ func (ch *CachedResponses) process(
 		}
 
 		wg.Go(func() {
-			ch.processResources(ctx, k8s, verifyK8SResource, resultCollector)
+			ch.processResources(ctx, k8s, func(ctx context.Context, rc *config.Resource) (*Response, int) {
+				return verifyK8SResource(ctx, rc, cfg.DisableKeepAlives)
+			}, resultCollector)
 		})
 	}
 
