@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 (2026-12-09)
+
+## What's Changed
+* fix(deps): bump the actions-group group with 2 updates by @dependabot[bot] in https://github.com/openkcm/checker/pull/223
+* fix(deps): bump go.opentelemetry.io/otel/sdk/log from 0.22.0 to 1.47.0 by @dependabot[bot] in https://github.com/openkcm/checker/pull/222
+* fix(deps): bump the gomod-group group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/openkcm/checker/pull/220
+* chore: add CODEOWNERS file by @cb80 in https://github.com/openkcm/checker/pull/224
+* fix: pin actions to SHA by @cb80 in https://github.com/openkcm/checker/pull/226
+* fix(deps): bump the gomod-group group with 2 updates by @dependabot[bot] in https://github.com/openkcm/checker/pull/227
+* feat(helm): add optional unhealthyPodEvictionPolicy to PodDisruptionBudget by @philipphombergersap in https://github.com/openkcm/checker/pull/228
+* feat(healthcheck): add disableKeepAlives config option by @philipphombergersap in https://github.com/openkcm/checker/pull/229
+
+## New Contributors
+* @philipphombergersap made their first contribution in https://github.com/openkcm/checker/pull/228
+
+**Full Changelog**: https://github.com/openkcm/checker/compare/v0.3.4...v0.4.0
+
 ## [0.3.4](https://github.com/openkcm/checker/compare/v0.3.3...v0.3.4) (2026-10-22)
 
 
