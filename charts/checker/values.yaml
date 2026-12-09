@@ -145,6 +145,10 @@ pod:
     # -- Maximum number or percentage of pods that may be unavailable. Default
     # when neither value is set: `1`.
     # maxUnavailable: 1
+    # -- Eviction policy for unhealthy pods: `IfHealthyBudget` (Kubernetes default) or
+    # `AlwaysAllow`. `AlwaysAllow` lets node drains evict pods regardless of the budget;
+    # use it to prevent stuck drains when pods are already unhealthy.
+    unhealthyPodEvictionPolicy: IfHealthyBudget
 
   # -- Node labels the pods must be scheduled on.
   nodeSelector: {}
